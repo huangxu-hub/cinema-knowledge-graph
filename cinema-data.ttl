@@ -1,0 +1,47 @@
+@prefix ex: <http://example.org/cinema/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+############################
+# Films
+############################
+
+ex:Inception a ex:FeatureFilm ;
+    ex:realisePar ex:Nolan ;
+    ex:duree 148 ;
+    ex:dateSortie "2010"^^xsd:gYear ;
+    ex:aGenre ex:ScienceFiction .
+
+ex:Interstellar a ex:FeatureFilm ;
+    ex:realisePar ex:Nolan ;
+    ex:duree 169 ;
+    ex:dateSortie "2014"^^xsd:gYear ;
+    ex:aGenre ex:ScienceFiction .
+
+############################
+# Persons
+############################
+
+ex:Nolan a ex:FamousDirector ;
+    ex:nom "Christopher Nolan" .
+
+ex:DiCaprio a ex:LeadingActor ;
+    ex:nom "Leonardo DiCaprio" ;
+    ex:joueDans ex:Inception .
+
+ex:McConaughey a ex:LeadingActor ;
+    ex:nom "Matthew McConaughey" ;
+    ex:joueDans ex:Interstellar .
+
+############################
+# Places
+############################
+
+ex:UGC a ex:Multiplex ;
+    ex:nom "UGC Cinéma" .
+
+############################
+# Genres
+############################
+
+ex:ScienceFiction a ex:Genre ;
+    ex:nom "Science-Fiction" .

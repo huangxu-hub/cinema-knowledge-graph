@@ -1,0 +1,60 @@
+PREFIX ex: <http://example.org/cinema/>
+
+####################################
+# SELECT : extraction de données
+####################################
+SELECT ?film
+WHERE {
+  ?film a ex:Film .
+}
+
+####################################
+# SELECT avec FILTER (bonus)
+# Films de plus de 150 minutes
+####################################
+SELECT ?film ?duree
+WHERE {
+  ?film a ex:Film ;
+        ex:duree ?duree .
+  FILTER(?duree > 150)
+}
+
+####################################
+# DESCRIBE : description complète
+####################################
+DESCRIBE ex:Inception
+
+####################################
+# ASK : vérification logique
+####################################
+ASK {
+  ex:Inception a ex:Film .
+}
+
+####################################
+# CONSTRUCT : génération d’un nouveau graphe RDF
+####################################
+CONSTRUCT {
+  ?film ex:estUnFilm ex:Film .
+}
+WHERE {
+  ?film a ex:Film .
+}
+
+####################################
+# INSERT : ajout de nouvelles connaissances
+####################################
+INSERT DATA {
+  ex:Dunkirk a ex:FeatureFilm ;
+      ex:dateSortie "2017"^^xsd:gYear .
+}
+
+####################################
+# DELETE : suppression d’une information
+####################################
+DELETE {
+  ex:Dunkirk ex:dateSortie "2017"^^xsd:gYear .
+}
+WHERE {
+  ex:Dunkirk ex:dateSortie "2017"^^xsd:gYear .
+}

@@ -1,0 +1,7 @@
+PREFIX ex: <http://example.org/cinema/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT ?film
+WHERE {
+  ?film a ?type .
+  ?type rdfs:subClassOf* ex:Film .
+}

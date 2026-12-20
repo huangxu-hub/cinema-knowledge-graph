@@ -1,0 +1,2 @@
+PREFIX ex: <http://example.org/cinema/>
+DESCRIBE ex:Inception

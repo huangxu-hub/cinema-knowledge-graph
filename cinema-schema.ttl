@@ -1,0 +1,97 @@
+@prefix ex: <http://example.org/cinema/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+############################
+# Classes (Taxonomie)
+############################
+
+ex:Thing a rdfs:Class .
+
+ex:Person a rdfs:Class ;
+    rdfs:subClassOf ex:Thing .
+
+ex:Director a rdfs:Class ;
+    rdfs:subClassOf ex:Person .
+
+ex:FamousDirector a rdfs:Class ;
+    rdfs:subClassOf ex:Director .
+
+ex:Actor a rdfs:Class ;
+    rdfs:subClassOf ex:Person .
+
+ex:LeadingActor a rdfs:Class ;
+    rdfs:subClassOf ex:Actor .
+
+ex:Work a rdfs:Class ;
+    rdfs:subClassOf ex:Thing .
+
+ex:Film a rdfs:Class ;
+    rdfs:subClassOf ex:Work .
+
+ex:FeatureFilm a rdfs:Class ;
+    rdfs:subClassOf ex:Film .
+
+ex:ShortFilm a rdfs:Class ;
+    rdfs:subClassOf ex:Film .
+
+ex:Place a rdfs:Class ;
+    rdfs:subClassOf ex:Thing .
+
+ex:Cinema a rdfs:Class ;
+    rdfs:subClassOf ex:Place .
+
+ex:Multiplex a rdfs:Class ;
+    rdfs:subClassOf ex:Cinema .
+
+ex:IndependentCinema a rdfs:Class ;
+    rdfs:subClassOf ex:Cinema .
+
+ex:Genre a rdfs:Class ;
+    rdfs:subClassOf ex:Thing .
+
+ex:ScienceFiction a rdfs:Class ;
+    rdfs:subClassOf ex:Genre .
+
+ex:Drama a rdfs:Class ;
+    rdfs:subClassOf ex:Genre .
+
+ex:Action a rdfs:Class ;
+    rdfs:subClassOf ex:Genre .
+
+############################
+# Properties
+############################
+
+# Generic participation property
+ex:participeA a rdf:Property ;
+    rdfs:domain ex:Person ;
+    rdfs:range ex:Work .
+
+# Film-specific properties
+ex:realisePar a rdf:Property ;
+    rdfs:subPropertyOf ex:participeA ;
+    rdfs:domain ex:Film ;
+    rdfs:range ex:Director .
+
+ex:joueDans a rdf:Property ;
+    rdfs:subPropertyOf ex:participeA ;
+    rdfs:domain ex:Actor ;
+    rdfs:range ex:Film .
+
+ex:projeteDans a rdf:Property ;
+    rdfs:domain ex:Film ;
+    rdfs:range ex:Cinema .
+
+ex:aGenre a rdf:Property ;
+    rdfs:domain ex:Film ;
+    rdfs:range ex:Genre .
+
+############################
+# Datatypes
+############################
+
+ex:duree a rdfs:Datatype .
+ex:dateSortie a rdfs:Datatype .
+ex:nom a rdfs:Datatype .
